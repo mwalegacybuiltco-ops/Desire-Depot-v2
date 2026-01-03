@@ -1,0 +1,15 @@
+{
+  "name": "Desire Depot",
+  "short_name": "DesireDepot",
+  "start_url": "./index.html#home",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

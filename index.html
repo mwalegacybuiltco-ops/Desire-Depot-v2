@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#111111" />
+  <title>Desire Depot</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="splashScreen" class="splash">
+  <img src="depot-splash.png" alt="Desire Depot" class="splashImg"/>
+  <h1>DESIRE DEPOT</h1>
+  <p>Order the life you’re ready to receive.</p>
+  <button id="enterAppBtn" type="button" onclick="try{var s=document.getElementById('splashScreen'); if(s) s.style.display='none';location.hash='#home';if(window.enterDepot){window.enterDepot();}else if(window.render){window.render();}}catch(e){console.log(e);} return false;">Enter Depot</button>
+</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">DD</div>
+      <div>
+        <div class="title">DESIRE DEPOT</div>
+        <div class="subtitle">Everything you want. In stock.</div>
+      </div>
+    </div>
+
+    <div class="searchRow">
+      <input id="searchInput" type="search" placeholder="Search your next chapter…" autocomplete="off" />
+      <button id="searchClear" class="iconBtn" aria-label="Clear search">✕</button>
+    </div>
+
+    <div id="categoryChips" class="chips"></div>
+    <div id="aisleRow" class="aisleRow" style="margin-top:10px; display:none;">
+      <select id="aisleSelect" aria-label="Aisle filter"></select>
+    </div>
+  </header>
+
+  <main id="app" class="app"></main>
+
+  <nav class="bottomNav" aria-label="Primary">
+    <a href="#home" id="navHome" class="navItem">Home</a>
+    <a href="#cart" id="navCart" class="navItem">Cart <span id="cartBadge" class="badge">0</span></a>
+    <a href="#daily" id="navDaily" class="navItem">Prime Daily</a>
+    <a href="#journal" id="navJournal" class="navItem">Journal</a>
+    <a href="#wishlist" id="navWishlist" class="navItem">Wishlist</a>
+    <a href="#account" id="navAccount" class="navItem">Account</a>
+    <a href="#orders" id="navOrders" class="navItem">Orders</a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+
+<footer class="legal">
+  Powered by LegacyBuilt Tech · All rights reserved
+</footer>
+
+
+<div id="disclaimerModal" class="modal">
+  <div class="modalCard">
+    <h2>Disclaimer</h2>
+    <p>
+      Desire Depot is a mindset, planning, and personal organization tool.
+      It is designed to support goal clarity, daily habits, reflection,
+      and personal growth.
+    </p>
+    <p>
+      This app does not guarantee results, income, outcomes, or life changes.
+      Any progress depends on individual effort, consistency, and personal circumstances.
+      This app is not a substitute for professional medical, financial, legal,
+      or mental health advice.
+    </p>
+    <p>
+      By using this app, you acknowledge that you are fully responsible
+      for your decisions, actions, and results.
+    </p>
+    <p class="legalText">
+      Powered by LegacyBuilt Tech · All rights reserved
+    </p>
+    <button id="acceptDisclaimerBtn" class="btn primary">I Understand</button>
+  </div>
+</div>
+
+</body>
+</html>
