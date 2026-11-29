@@ -5,8 +5,8 @@
   --ink:#111111;
   --muted:#6b7280;
   --line:#e5e7eb;
-  --accent:#ffd54a;
-  --accent2:#111111;
+  --accent:#d4af37;
+  --accent2:#51258a;
   --radius:14px;
   --shadow: 0 10px 24px rgba(0,0,0,.10);
 }
@@ -193,7 +193,7 @@ textarea{min-height:100px;resize:vertical}
 .splash {
   position: fixed;
   inset: 0;
-  background: #111;
+  background: #180e25;
   color: #fff;
   display: flex;
   flex-direction: column;
@@ -330,3 +330,7 @@ select{
 }
 
 .wishlistTierSelect{ padding:6px 8px; border-radius:8px; border:1px solid var(--line); background:#0f0f10; color:#fff; font-weight:800; }
+
+.oyoBrand{color:#e9c65a;font-size:11px;font-weight:700;letter-spacing:.08em}.splash button{background:var(--accent);color:#180e25}.legal a{color:#51258a}.modalCard{max-height:90vh;overflow:auto;margin:12px}.legalPage{max-width:760px;margin:auto;padding:24px;line-height:1.6}.legalPage a{color:#51258a}
+
+[hidden]{display:none!important}.vaultGate{min-height:90vh;display:grid;place-items:center;padding:20px;background:#211032;color:#fff}.vaultGate .panel{width:min(100%,440px);color:#fff;background:#301747;border:1px solid #b99749;padding:24px}.vaultGate input{display:block;width:100%;margin:10px 0;padding:12px;color:#111;background:#fff}.vaultGate .btn{margin:6px 0}.vaultGate a{color:#e6c76d}#vaultControls{padding:8px 12px;background:#211032;color:#fff}#vaultControls .btn{margin:4px}:root{--bg:#09080b;--panel:#141117;--ink:#f5f0f5;--muted:#c2b6c7;--line:#413344;--accent:#e3bd69;--accent2:#64258b;--radius:7px;--shadow:none;color-scheme:dark}body{background:radial-gradient(ellipse at top,#25112e,#09080b 65%);color:var(--ink)}.topbar{background:#09080b;border-bottom:1px solid #806238}.brandLogo{width:82px;height:66px;object-fit:cover}.title,h1,h2,h3{font-family:Georgia,serif;font-weight:normal!important;letter-spacing:.025em}.title{font-size:20px;color:#f4dc9c}.oyoBrand{color:#e3bd69;letter-spacing:.16em}.chip{background:transparent;border-color:#57405d}.chip.active{background:#e3bd69;color:#171019}.sectionTitle{margin-top:24px}.sectionTitle h2{font-size:22px;color:#f2d69b}.card,.panel{background:linear-gradient(145deg,#1b1520,#100e13);border:1px solid #49394d;box-shadow:none}.card h3{font-size:18px;color:#f5e6c9}.pill{background:#21172a;color:#e8d9ef}.btn,.smallBtn,.splash button{background:transparent;color:#eed49a;border:1px solid #987746;border-radius:5px;font-weight:500}.btn.primary,.btn.gold,.splash button{background:linear-gradient(120deg,#f2d58e,#b78a3d);color:#1a1020;border:1px solid #e6c77e}.btnRow{flex-wrap:wrap}.btnRow>.btn{flex:1 1 90px}.bottomNav{background:#0c0a0f;border-top:1px solid #806238;gap:0;padding:8px 3px 12px;overflow-x:auto;justify-content:space-between}.navItem{color:#d6c5dc;font-weight:500;font-size:10px;padding:7px 4px;white-space:nowrap;flex-direction:column;gap:3px;border-radius:3px}.navItem.active{color:#f5d58c;background:#291637}.navItem::before{font-size:18px;color:#e3bd69;line-height:1}.navItem:nth-child(1)::before{content:'⌂'}.navItem:nth-child(2)::before{content:'♧'}.navItem:nth-child(3)::before{content:'☀'}.navItem:nth-child(4)::before{content:'▤'}.navItem:nth-child(5)::before{content:'♡'}.navItem:nth-child(6)::before{content:'♙'}.navItem:nth-child(7)::before{content:'◇'}.badge{font-size:10px;min-width:15px;height:15px}#navCart{position:relative}#navCart .badge{position:absolute;top:0;right:0}.legal{color:#b5a5bb}.legal a,a,.legalPage a{color:#e3bd69}input:not([type=checkbox]):not([type=radio]),textarea,select,.vaultGate input{background:#100d15;color:#f5f0f5;border:1px solid #594260;border-radius:5px;padding:12px;max-width:100%}.aisleRow select option{color:#fff;background:#17111c}.vaultGate,.splash{background:radial-gradient(ellipse at center,#23112d,#080709 75%)}.vaultGate .panel,.modalCard{background:#141017;color:#f5f0f5;border:1px solid #806238}.vaultGate h1,.splash h1{color:#f1d28b}.vaultLogo{display:block;width:180px;height:110px;object-fit:cover;margin:0 auto}.splashImg{width:130px;margin:0}.splash h1{margin:10px 0}.splash p{margin:6px}.legalText{color:#c2b6c7}#vaultControls{background:#0b090e;color:#e3bd69;text-align:right;font-size:12px}.row{flex-wrap:wrap}.row .right{flex-wrap:wrap}.cardDesc{min-height:0}.tierBox.recommended{background:#30251b}.rating{color:#e3bd69}@media(max-width:420px){.navItem{font-size:9px;padding:7px 3px}.sectionTitle h2{font-size:20px}}

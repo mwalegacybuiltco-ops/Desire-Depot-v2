@@ -23,7 +23,10 @@ const STORAGE_KEYS = {
   CHECKINS: "dd_checkins_v5",
   JOURNAL: "dd_journal_v1",
   CUSTOM_PRODUCTS: "dd_custom_products_v1",
-  WISHLIST: "dd_wishlist_v1"
+  WISHLIST: "dd_wishlist_v1",
+  AUTH: "dd_auth_v1",
+  SIZES: "dd_sizes_v1",
+  DISCLAIMER: "dd_oyo_disclaimer_2026_v1"
 };
 
 const CATEGORIES = [
@@ -379,8 +382,8 @@ const BUILTIN_CATALOG = [
   }
 ];
 
-function load(key, fallback){ try{ const raw=localStorage.getItem(key); return raw?JSON.parse(raw):fallback; }catch{ return fallback; } }
-function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+function load(key, fallback){ return window.DepotVault.get(key,fallback); }
+function save(key,val){ window.DepotVault.set(key,val); }
 
 
 function isLoggedIn(){
@@ -486,7 +489,7 @@ function getStreakInfo(){
       break;
     }
   }
-  const badge = streak>=30 ? {name:"LegacyBuilt Legend", icon:"🏆", boost:"Overnight+"} :
+  const badge = streak>=30 ? {name:"OYO Legend", icon:"🏆", boost:"Overnight+"} :
                 streak>=14 ? {name:"Prime Elite", icon:"⚡", boost:"Overnight"} :
                 streak>=7  ? {name:"Prime Member", icon:"✨", boost:"Prime"} :
                 streak>=3  ? {name:"Fast Track", icon:"🚀", boost:"Standard+"} :
@@ -669,7 +672,7 @@ function buildProgressSummary(){
   const header = `${name} Progress Update`;
   const meta = `Streak: ${info.streak} days • Badge: ${info.badge.name} ${info.badge.icon} • Boost: ${info.badge.boost}`;
   const check = `Last 7 days: ${doneCount} fulfilled check-ins (${totalCount} saved total)`;
-  const footer = `Powered by LegacyBuilt Tech · All rights reserved`;
+  const footer = `© 2026 OYO Technologies. All rights reserved.`;
 
   return `${header}\n${meta}\n${check}\n\nActive orders:\n${orders}\n\n${footer}`;
 }
@@ -1805,7 +1808,7 @@ function viewAccount(){
           <a class="btn primary" style="text-align:center;text-decoration:none" href="#home">Shop the Depot</a>
         </div>
       ` : `
-        <p style="margin:0;color:var(--muted)">This is a simple “enter the Depot” login — no passwords, no tech headaches.</p>
+        <p style="margin:0;color:var(--muted)">This is a local profile, not a secure online account. Your local profile is protected by the device vault; no cloud sync is provided.</p>
         <div style="height:12px"></div>
 
         <label>Your name</label>
@@ -1909,7 +1912,7 @@ setInterval(()=>{
   }
 }, 60*1000);
 
-document.addEventListener("DOMContentLoaded", ()=>{
+(()=>{
   const splash = document.getElementById("splashScreen");
   const btn = document.getElementById("enterAppBtn");
   if(btn){
@@ -1922,11 +1925,11 @@ document.addEventListener("DOMContentLoaded", ()=>{
       }
     };
   }
-});
+})();
 
 
-document.addEventListener("DOMContentLoaded", ()=>{
-  const accepted = localStorage.getItem(STORAGE_KEYS.DISCLAIMER);
+(()=>{
+  const accepted = load(STORAGE_KEYS.DISCLAIMER, false);
   const modal = document.getElementById("disclaimerModal");
   const btn = document.getElementById("acceptDisclaimerBtn");
 
@@ -1936,10 +1939,10 @@ document.addEventListener("DOMContentLoaded", ()=>{
 
   if(btn){
     btn.onclick = ()=>{
-      localStorage.setItem(STORAGE_KEYS.DISCLAIMER, "accepted");
+      save(STORAGE_KEYS.DISCLAIMER, "accepted");
       modal.style.display = "none";
     };
   }
-});
+})();
 
 try{ window.enterDepot = enterDepot; window.render = render; }catch(e){}

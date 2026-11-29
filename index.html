@@ -3,26 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#111111" />
-  <title>Desire Depot</title>
+  <meta name="theme-color" content="#51258a" />
+  <title>Desire Depot | OYO Technologies</title>
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<section id="vaultGate" class="vaultGate"><div class="panel"><img class="vaultLogo" src="oyo-logo.jpg" alt="OYO Own Your Options"><p class="oyoBrand">OYO TECHNOLOGIES</p><h1>THE DESIRE DEPOT</h1><h2 id="vaultHeading">Private offline vault</h2><p>Your password and recovery key stay with you.</p><form id="vaultForm" hidden><label for="vaultPassword">Password</label><input id="vaultPassword" type="password" required autocomplete="current-password"><input id="vaultConfirm" type="password" placeholder="Confirm password" aria-label="Confirm password" autocomplete="new-password"><button id="vaultSubmit" class="btn primary" type="submit">Unlock</button></form><button id="vaultRecover" class="btn" hidden>Recover with key</button><button id="vaultRestore" class="btn" disabled>Restore encrypted backup</button><input id="vaultFile" type="file" accept=".json" hidden><p id="vaultStatus" role="status"></p><a href="legal.html">Privacy and terms</a></div></section>
+<div id="vaultControls" hidden><details><summary>Privacy &amp; security</summary><button id="vaultLock" class="btn">Lock now</button><button id="vaultChange" class="btn">Change password</button><button id="vaultBackup" class="btn">Export encrypted backup</button></details></div>
+<div id="depotShell" hidden>
 
 <div id="splashScreen" class="splash">
   <img src="depot-splash.png" alt="Desire Depot" class="splashImg"/>
   <h1>DESIRE DEPOT</h1>
+  <img class="vaultLogo" src="oyo-logo.jpg" alt="OYO Own Your Options"><p class="oyoBrand">OYO TECHNOLOGIES</p>
   <p>Order the life you’re ready to receive.</p>
   <button id="enterAppBtn" type="button" onclick="try{var s=document.getElementById('splashScreen'); if(s) s.style.display='none';location.hash='#home';if(window.enterDepot){window.enterDepot();}else if(window.render){window.render();}}catch(e){console.log(e);} return false;">Enter Depot</button>
 </div>
 
   <header class="topbar">
     <div class="brand">
-      <div class="logo">DD</div>
+      <img class="brandLogo" src="oyo-logo.jpg" alt="OYO Own Your Options">
       <div>
         <div class="title">DESIRE DEPOT</div>
         <div class="subtitle">Everything you want. In stock.</div>
+        <div class="oyoBrand">OYO Technologies</div>
       </div>
     </div>
 
@@ -50,7 +56,7 @@
   </nav>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+
   <script>
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("service-worker.js");
@@ -58,7 +64,7 @@
   </script>
 
 <footer class="legal">
-  Powered by LegacyBuilt Tech · All rights reserved
+  © 2026 OYO Technologies. All rights reserved.<br><a href="legal.html">Disclaimer · Privacy · Terms</a>
 </footer>
 
 
@@ -77,15 +83,14 @@
       or mental health advice.
     </p>
     <p>
-      By using this app, you acknowledge that you are fully responsible
-      for your decisions, actions, and results.
+      Orders, delivery estimates, ratings and shopping features are motivational simulations, not actual purchases or promises. Your information is stored in a password-encrypted local vault. Keep your recovery key and backups safe. See the <a href="legal.html">privacy policy and terms</a> before continuing.
     </p>
     <p class="legalText">
-      Powered by LegacyBuilt Tech · All rights reserved
+      © 2026 OYO Technologies. All rights reserved.
     </p>
     <button id="acceptDisclaimerBtn" class="btn primary">I Understand</button>
   </div>
 </div>
 
-</body>
+</div><script src="vault.js"></script></body>
 </html>

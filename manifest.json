@@ -1,15 +1,21 @@
 {
-  "name": "Desire Depot",
+  "name": "Desire Depot | OYO Technologies",
   "short_name": "DesireDepot",
   "start_url": "./index.html#home",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#111111",
+  "background_color": "#180e25",
+  "theme_color": "#51258a",
   "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "description": "Personal planning and habit building by OYO Technologies"
 }
